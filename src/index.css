@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* System-wide responsive dual theme variables */
+:root {
+  --color-bg-primary: #F8FAFC;
+  --color-bg-raised: #F1F5F9;
+  --color-bg-card: #FFFFFF;
+  --color-border-subtle: rgba(148, 163, 184, 0.25);
+  
+  --color-success-emerald: #10B981;
+  --color-success-emerald-dark: #115E59;
+  --color-success-emerald-light: #34D399;
+  
+  --color-destructive-red: #EF4444;
+  --color-info-blue: #3B82F6;
+  --color-text-primary: #0F172A;
+  --color-text-muted: #64748B;
+}
+
+.dark {
+  --color-bg-primary: #1B1B1B;
+  --color-bg-raised: #20202b;
+  --color-bg-card: #262935;
+  --color-border-subtle: rgba(59, 65, 81, 0.4);
+  
+  --color-success-emerald: #49CC90;
+  --color-success-emerald-dark: #005234;
+  --color-success-emerald-light: #69e9aa;
+  
+  --color-destructive-red: #F87171;
+  --color-info-blue: #61AFFE;
+  --color-text-primary: #FAFAFA;
+  --color-text-muted: #94A3B8;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "Courier Prime", monospace;
+
+  /* Map to dynamic theme variables */
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-raised: var(--color-bg-raised);
+  --color-bg-card: var(--color-bg-card);
+  --color-border-subtle: var(--color-border-subtle);
+  
+  --color-success-emerald: var(--color-success-emerald);
+  --color-success-emerald-dark: var(--color-success-emerald-dark);
+  --color-success-emerald-light: var(--color-success-emerald-light);
+  
+  --color-destructive-red: var(--color-destructive-red);
+  --color-info-blue: var(--color-info-blue);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-muted: var(--color-text-muted);
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Helper Class for Tabular Numerals */
+.font-tab-num {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+@keyframes float-fast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 4.5s ease-in-out infinite;
+}
